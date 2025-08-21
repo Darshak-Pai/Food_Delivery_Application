@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up</title>
+    <link rel="icon" href="https://pbs.twimg.com/profile_images/1676632284215271425/zXmKVN-f_400x400.jpg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/f1/e8/df/some-of-our-selection.jpg?w=900&h=500&s=1') no-repeat center center fixed;
+            background-size: cover;
+            filter: blur(10px);
+            transform: scale(1.1);
+            z-index: -2;
+        }
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: -1;
+        }
+        .signup-container {
+            background: rgb(209, 202, 202);
+            padding: 40px;
+            width: 400px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .logo {
+            color: #ff4500;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ffffff;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        input:focus {
+            border-color: #ff6347; /* Orange border when focused */
+            outline: none; /* Removes the default outline */
+        }
+        .signup-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff6347;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .signup-btn:hover {
+            background-color: #ff4500;
+        }
+        .login-link {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .login-link a {
+            color: #ff4500;;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    
+    <div class="signup-container">
+        <div class="logo">Register</div>
+        <form>
+            <div class="input-group">
+                <input type="text" placeholder="Full Name" required>
+            </div>
+            <div class="input-group">
+                <input type="email" placeholder="Email" required>
+            </div>
+            <div class="input-group">
+                <input type="password" placeholder="Password" required>
+            </div>
+            <div class="input-group">
+                <input type="password" placeholder="Confirm Password" required>
+            </div>
+            <button class="signup-btn" type="submit">Create Account</button>
+        </form>
+        <div class="login-link">
+            Already have an account? <a href="Login.html">Login</a>
+        </div>
+    </div>
+</body>
+</html>

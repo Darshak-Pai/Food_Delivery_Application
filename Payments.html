@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment</title>
+    <link rel="icon" href="https://pbs.twimg.com/profile_images/1676632284215271425/zXmKVN-f_400x400.jpg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #f8f8f8;
+            color: #1C1C1C;
+        }
+
+        /* Hidden inputs */
+        [type="radio"], [type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .amount-card {
+            background: white;
+            padding: 16px;
+            margin: 16px 0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .total-amount {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1C1C1C;
+        }
+
+        .payment-section {
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #1C1C1C;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        /* Payment Option Styles */
+        .payment-option {
+            position: relative;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #f1f1f1;
+            cursor: pointer;
+        }
+
+        .payment-radio:checked + .payment-option {
+            background-color: #fff3f3;
+        }
+
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: #f8f8f8;
+        }
+
+        .payment-icon img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        .payment-details {
+            flex-grow: 1;
+        }
+
+        .payment-title {
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .payment-description {
+            font-size: 13px;
+            color: #686b78;
+        }
+
+        /* Radio Custom Styling */
+        .radio-custom {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #d4d5d9;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .payment-radio:checked + .payment-option .radio-custom {
+            border-color: #ef4f5f;
+        }
+
+        .payment-radio:checked + .payment-option .radio-custom::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #ef4f5f;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Payment Forms */
+        .payment-form {
+            display: none;
+            padding: 16px;
+            background: #fafafa;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        /* UPI Form */
+        .payment-radio#upi-method:checked ~ .payment-form {
+            display: block;
+        }
+        /* Card Form */
+        .payment-radio#card-method:checked ~ #card-form {
+            display: block;
+        }
+
+        /* Wallet Form */
+        .payment-radio#wallet-method:checked ~ #wallet-form {
+            display: block;
+         }
+
+        /* UPI Apps */
+        .upi-apps {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding: 16px;
+            scrollbar-width: none;
+        }
+
+        .upi-apps::-webkit-scrollbar {
+            display: none;
+        }
+
+        .upi-app-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            border: 1px solid #f1f1f1;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .upi-app-icon img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .upi-app-selector:checked + .upi-app {
+            color: #ef4f5f;
+        }
+
+        .upi-app-selector:checked + .upi-app .upi-app-icon {
+            border-color: #ef4f5f;
+            background: #fff3f3;
+        }
+
+        .upi-app-name {
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* Form Inputs */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #1C1C1C;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d4d5d9;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Wallet Options */
+        .wallet-options {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .wallet-option {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            border: 1px solid #d4d5d9;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .wallet-option img {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 8px;
+            object-fit: contain;
+        }
+
+        .wallet-selector:checked + .wallet-option {
+            border-color: #ef4f5f;
+            background: #fff3f3;
+        }
+
+        .pay-button {
+            background-color: #ef4f5f;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .pay-button:hover {
+            background-color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="amount-card">
+            <div class="total-amount">Choose Payment Method</div>
+        </div>
+
+        <!-- Payment Method Selection -->
+        <div class="payment-section">
+            <div class="section-title">Recommended</div>
+            
+            <input type="radio" name="payment-method" id="upi-method" class="payment-radio" checked>
+            <label for="upi-method" class="payment-option">
+                <div class="radio-custom"></div>
+                <div class="payment-icon">
+                    <img src="https://img.icons8.com/color/512/bhim.png" alt="UPI">
+                </div>
+                <div class="payment-details">
+                    <div class="payment-title">UPI</div>
+                    <div class="payment-description">Pay using any UPI app</div>
+                </div>
+            </label>
+
+            <div class="payment-form">
+                <div class="upi-apps">
+                    <input type="radio" name="upi-app" id="gpay" class="upi-app-selector">
+                    <label for="gpay" class="upi-app">
+                        <div class="upi-app-icon">
+                            <img src="https://www.computerhope.com/jargon/g/google-pay.png" alt="Google Pay">
+                        </div>
+                        <div class="upi-app-name">Google Pay</div>
+                    </label>
+
+                    <input type="radio" name="upi-app" id="phonepe" class="upi-app-selector">
+                    <label for="phonepe" class="upi-app">
+                        <div class="upi-app-icon">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv7C7cl9ufztQRxoH-y_biXvwoAf5bynbtnA&s" alt="PhonePe">
+                        </div>
+                        <div class="upi-app-name">PhonePe</div>
+                    </label>
+
+                    <input type="radio" name="upi-app" id="paytm" class="upi-app-selector">
+                    <label for="paytm" class="upi-app">
+                        <div class="upi-app-icon">
+                            <img src="https://thepatriot.in/wp-content/uploads/2024/02/Paytm.jpg" alt="Paytm">
+                        </div>
+                        <div class="upi-app-name">Paytm</div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- More Payment Options -->
+        <div class="payment-section">
+            <div class="section-title">More Payment Options</div>
+            
+            <input type="radio" name="payment-method" id="card-method" class="payment-radio">
+            <label for="card-method" class="payment-option">
+                <div class="radio-custom"></div>
+                <div class="payment-icon">
+                    <img src="https://icm.aexp-static.com/Internet/internationalcardshop/en_in/images/cards/Gold_Card.png" alt="Card">
+                </div>
+                <div class="payment-details">
+                    <div class="payment-title">Credit & Debit Cards</div>
+                    <div class="payment-description">Visa, Mastercard, RuPay & more</div>
+                </div>
+            </label>
+
+            <div class="payment-form" id="card-form">
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+                <div class="form-group">
+                    <label>Name on Card</label>
+                    <input type="text" placeholder="Enter name as on card">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Valid Through</label>
+                        <input type="text" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="password" placeholder="***" maxlength="3">
+                    </div>
+                </div>
+            </div>
+
+            <input type="radio" name="payment-method" id="wallet-method" class="payment-radio">
+            <label for="wallet-method" class="payment-option">
+                <div class="radio-custom"></div>
+                <div class="payment-icon">
+                    <img src="https://e7.pngegg.com/pngimages/764/892/png-clipart-computer-icons-wallet-money-coin-purse-wallet-text-logo.png" alt="Wallet">
+                </div>
+                <div class="payment-details">
+                    <div class="payment-title">Wallets</div>
+                    <div class="payment-description">Paytm, PhonePe, Amazon Pay</div>
+                </div>
+            </label>
+
+            <div class="payment-form" id="wallet-form">
+                <div class="wallet-options">
+                    <input type="radio" name="wallet" id="amazon-pay" class="wallet-selector">
+                    <label for="amazon-pay" class="wallet-option">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ34nHL2F7eMoVQs3AdGbffnJdF77uB3RGdPDANRzZ620jv9zCq4loEJtkurgU9nljt4fc&usqp=CAU" alt="Amazon Pay">
+                        <div>Amazon Pay</div>
+                    </label>
+
+                    <input type="radio" name="wallet" id="paytm-wallet" class="wallet-selector">
+                    <label for="paytm-wallet" class="wallet-option">
+                        <img src="https://thepatriot.in/wp-content/uploads/2024/02/Paytm.jpg" alt="Paytm">
+                        <div>Paytm</div>
+                    </label>
+
+                    <input type="radio" name="wallet" id="phonepe-wallet" class="wallet-selector">
+                    <label for="phonepe-wallet" class="wallet-option">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv7C7cl9ufztQRxoH-y_biXvwoAf5bynbtnA&s" alt="PhonePe">
+                        <div>PhonePe</div>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" placeholder="Enter registered mobile number">
+                </div>
+            </div>
+
+            <input type="radio" name="payment-method" id="cod-method" class="payment-radio">
+            <label for="cod-method" class="payment-option">
+                <div class="radio-custom"></div>
+                <div class="payment-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/9198/9198191.png" alt="COD">
+                </div>
+                <div class="payment-details">
+                    <div class="payment-title">Cash on Delivery</div>
+                    <div class="payment-description">Pay at the time of delivery</div>
+                </div>
+            </label>
+        </div>
+
+        <a href="Confirm_Order.html" target="_blank"><button class="pay-button">Pay Amount</button></a>
+    </div>
+</body>
+</html>

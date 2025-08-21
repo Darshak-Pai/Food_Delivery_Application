@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zomato</title>
+    <link rel="icon" href="https://pbs.twimg.com/profile_images/1676632284215271425/zXmKVN-f_400x400.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .header {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/f1/e8/df/some-of-our-selection.jpg?w=900&h=500&s=1') center/cover;
+            height: 420px;
+            color: white;
+            text-align: center;
+            padding: 150px 0;
+        }
+        .header h2{
+            font-size: 30px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: flex-end;
+            padding: 20px 50px;
+            position: absolute;
+            top: 0;
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .login-btn, .signup-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .login-btn {
+            background: none;
+            color: white;
+            font-size: 18px;
+        }
+
+        .login-btn:hover {
+            color: #E23744;
+        }
+
+        .signup-btn {
+            background-color: #E23744;
+            color: white;
+            font-size: 17.5px;
+        }
+
+        .signup-btn:hover {
+            background-color: transparent;
+            color: #E23744;
+        }
+
+        /* Updated Search Bar */
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            width: 70%;
+            max-width: 700px;
+            background: white;
+            border-radius: 10px;
+            padding: 8px 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        .search-bar select {
+            padding: 12px;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            font-size: 16px;
+            background-color: white;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .search-bar i {
+            color: #E23744;
+            font-size: 18px;
+            margin-right: 0px;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #232323;
+        }
+
+        .restaurants-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .restaurant-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+            background: #ffffff;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .restaurant-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .restaurant-info {
+            padding: 15px;
+        }
+
+        .restaurant-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .restaurant-cuisine {
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .restaurant-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .rating-badge {
+            background-color: #116c14;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .delivery-time {
+            color: #666;
+            font-size: 14px;
+        }
+        a{
+            text-decoration: none;
+        }
+        a:visited
+        {
+            color: black;
+        }
+
+        .best-food-options {
+            padding: 40px 0;
+            background-color: #fff;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .food-options-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 20px;
+            row-gap: 60px;
+        }
+
+        .food-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .food-option:hover {
+            transform: scale(1.05);
+        }
+
+        .food-option img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .food-name {
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        @media (max-width: 1024px) {
+            .restaurants-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .restaurants-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .restaurants-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-links">
+                <a href="Login.html" target="_blank"><button class="login-btn">Login</button></a>
+                <a href="Register.html" target="_blank"><button class="signup-btn">Sign up</button></a>
+            </div>
+        </nav>
+        <h2>Discover the best food & drinks</h2>
+
+        <!-- Updated Search Bar -->
+        <div class="search-container">
+            <div class="search-bar">
+                <i class="fas fa-map-marker-alt search-location"></i>
+                <select>
+                    <option value="location1">Bengaluru</option>
+                    <option value="location2">Mumbai</option>
+                    <option value="location3">Pune</option>
+                    <option value="location4">Hyderabad</option>
+                    <option value="location5">Kochi</option>
+                </select>
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search for restaurant, cuisine, or dish">
+            </div>
+        </div>
+    </header>
+    <section class="best-food-options">
+        <div class="main-content">
+            <h2 class="section-title">Order our best food options</h2>
+            <div class="food-options-grid">
+                <!-- First Row -->
+                <a href="#" class="food-option">
+                    <img src="https://b.zmtcdn.com/data/o2_assets/8dc39742916ddc369ebeb91928391b931632716660.png" alt="Dosa">
+                    <span class="food-name">Dosa</span>
+                </a>
+                <a href="#" class="food-option">
+                    <img src="https://b.zmtcdn.com/data/dish_images/d9766dd91cd75416f4f65cf286ca84331634805483.png" alt="Idli">
+                    <span class="food-name">Idli</span>
+                </a>
+                <a href="#" class="food-option">
+                    <img src="https://b.zmtcdn.com/data/dish_images/d19a31d42d5913ff129cafd7cec772f81639737697.png" alt="Biryani">
+                    <span class="food-name">Biryani</span>
+                </a>
+                <a href="#" class="food-option">
+                    <img src="https://b.zmtcdn.com/data/dish_images/d5ab931c8c239271de45e1c159af94311634805744.png" alt="Cake">
+                    <span class="food-name">Cake</span>
+                </a>
+                <a href="#" class="food-option">
+                    <img src="https://b.zmtcdn.com/data/o2_assets/2b5a5b533473aada22015966f668e30e1633434990.png" alt="Paratha">
+                    <span class="food-name">Paratha</span>
+                </a>
+                <a href="#" class="food-option">
+                    <img src="https://b.zmtcdn.com/data/o2_assets/019409fe8f838312214d9211be010ef31678798444.jpeg" alt="Vada">
+                    <span class="food-name">North Indian</span>
+                </a>
+                <a href="#" class="food-option">
+                    <img src="https://b.zmtcdn.com/data/o2_assets/e1b5ebed94e25d832f8dea96824537521678798686.png" alt="Omelette">
+                    <span class="food-name">South Indian</span>
+                </a>
+                <a href="#" class="food-option">
+                    <img src="https://b.zmtcdn.com/data/dish_images/9ce01610c0d7d3f5f52de246df15649f1603119314.png" alt="Puttu">
+                    <span class="food-name">Kebab</span>
+                </a>
+    
+                <!-- Second Row -->
+                <a href="#" class="food-option">
+                    <img src="https://b.zmtcdn.com/data/o2_assets/4c7697178c268c50e1b1641fca205c231634401116.png" alt="Pure Veg">
+                    <span class="food-name">Ice Cream</span>
+                </a>
+                <a href="#" class="food-option">
+                    <img src="https://b.zmtcdn.com/data/o2_assets/e162940f5f7b3d871aa658c33c0cc5061632716606.png" alt="Pancake">
+                    <span class="food-name">Pancake</span>
+                </a>
+                <a href="#" class="food-option">
+                    <img src="https://b.zmtcdn.com/data/o2_assets/d0bd7c9405ac87f6aa65e31fe55800941632716575.png" alt="Coffee">
+                    <span class="food-name">Pizza</span>
+                </a>
+                <a href="#" class="food-option">
+                    <img src="https://b.zmtcdn.com/data/dish_images/ac3d85222150127827861cd0c0e8c7991630415107.png" alt="Pongal">
+                    <span class="food-name">Burger</span>
+                </a>
+                <a href="#" class="food-option">
+                    <img src="https://b.zmtcdn.com/data/o2_assets/2f34540e0b12058f5f8b9390c3a3fb4a1648972281.png" alt="Uthappam">
+                    <span class="food-name">Shawarma</span>
+                </a>
+                <a href="#" class="food-option">
+                    <img src="https://b.zmtcdn.com/data/dish_photos/054/7c1c9c67d06e7d1b765096abc58f2054.jpeg?output-format=webp" alt="Paniyaram">
+                    <span class="food-name">Fried Chicken</span>
+                </a>
+                <a href="#" class="food-option">
+                    <img src="https://b.zmtcdn.com/data/dish_images/d1193f890f5f65d203d46cfcab79a8371630431292.png" alt="Sandwich">
+                    <span class="food-name">Sandwich</span>
+                </a>
+                <a href="#" class="food-option">
+                    <img src="https://b.zmtcdn.com/data/dish_images/197987b7ebcd1ee08f8c25ea4e77e20f1634731334.png" alt="Chicken">
+                    <span class="food-name">Chicken</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <h2 class="section-title">Popular Restaurants Near You</h2>
+        <div class="restaurants-grid">
+            <!-- Restaurant 1 -->
+            <a href="Restraunt1.html" target="_blank">
+            <div class="restaurant-card">
+                <img src="https://images.saymedia-content.com/.image/ar_16:9%2Cc_fill%2Ccs_srgb%2Cfl_progressive%2Cq_auto:eco%2Cw_1200/MTkyMTQ0ODE1NzQ3MDQ4Nzg2/10-easy-continental-dishes-you-can-cook-at-home.jpg" alt="Restaurant 1" class="restaurant-img">
+                <div class="restaurant-info">
+                    <h3 class="restaurant-name">Skygarden Bar & Kitchen</h3>
+                    <p class="restaurant-cuisine">Asian, Bar Food</p>
+                    <div class="restaurant-rating">
+                        <span class="rating-badge">4.2 ★</span>
+                        <span class="delivery-time">30-35 mins</span>
+                    </div>
+                </div>
+            </div>
+            </a>
+                        <!-- Restaurant 2 -->
+                        <div class="restaurant-card">
+                            <img src="https://plus.unsplash.com/premium_photo-1668146927669-f2edf6e86f6f?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8c3VzaGl8ZW58MHx8MHx8fDA%3D" alt="Restaurant 1" class="restaurant-img">
+                            <div class="restaurant-info">
+                                <h3 class="restaurant-name">Sozo Skyline</h3>
+                                <p class="restaurant-cuisine">Asian, Chinese, Thai, Sushi</p>
+                                <div class="restaurant-rating">
+                                    <span class="rating-badge">4.2 ★</span>
+                                    <span class="delivery-time">30-35 mins</span>
+                                </div>
+                            </div>
+                        </div>
+
+                                    <!-- Restaurant 3 -->
+            <div class="restaurant-card">
+                <img src="https://www.clubmahindra.com/blog/media/section_images/mughlai-fo-0c4d24820ea6e67.jpg" alt="Restaurant 1" class="restaurant-img">
+                <div class="restaurant-info">
+                    <h3 class="restaurant-name">Maddy's Resto Pub</h3>
+                    <p class="restaurant-cuisine">Mughlai, Bar Food</p>
+                    <div class="restaurant-rating">
+                        <span class="rating-badge">4.2 ★</span>
+                        <span class="delivery-time">30-35 mins</span>
+                    </div>
+                </div>
+            </div>
+
+                        <!-- Restaurant 4 -->
+                        <div class="restaurant-card">
+                            <img src="https://media.istockphoto.com/id/1284142814/photo/balinese-rijsttafel-with-sate-lilit-pork-satay-gedang-mekuah-chicken-tum-fried-shrimp.jpg?s=612x612&w=0&k=20&c=eKpS6taK7-81m7qvKx-DBt4znb4VzKVfk_MEnRk5LHY=" alt="Restaurant 1" class="restaurant-img">
+                            <div class="restaurant-info">
+                                <h3 class="restaurant-name">Nusa</h3>
+                                <p class="restaurant-cuisine">European, Indonesian</p>
+                                <div class="restaurant-rating">
+                                    <span class="rating-badge">4.2 ★</span>
+                                    <span class="delivery-time">30-35 mins</span>
+                                </div>
+                            </div>
+                        </div>
+
+                                    <!-- Restaurant 5 -->
+            <div class="restaurant-card">
+                <img src="https://www.licious.in/blog/wp-content/uploads/2022/02/shutterstock_1773695441-min.jpg" alt="Restaurant 1" class="restaurant-img">
+                <div class="restaurant-info">
+                    <h3 class="restaurant-name">The Black Pearl</h3>
+                    <p class="restaurant-cuisine">Continental, Seafood</p>
+                    <div class="restaurant-rating">
+                        <span class="rating-badge">4.2 ★</span>
+                        <span class="delivery-time">30-35 mins</span>
+                    </div>
+                </div>
+            </div>
+
+                        <!-- Restaurant 6 -->
+                        <div class="restaurant-card">
+                            <img src="https://b.zmtcdn.com/data/pictures/6/21064486/3dd362b428346b6eb61f932c8bbebf8c_o2_featured_v2.jpg?fit=around|771.75:416.25&crop=771.75:416.25;*,*" alt="Restaurant 1" class="restaurant-img">
+                            <div class="restaurant-info">
+                                <h3 class="restaurant-name">GOPIZZA</h3>
+                                <p class="restaurant-cuisine">Pizza, Fast Food, Beverages</p>
+                                <div class="restaurant-rating">
+                                    <span class="rating-badge">4.2 ★</span>
+                                    <span class="delivery-time">30-35 mins</span>
+                                </div>
+                            </div>
+                        </div>
+
+                                    <!-- Restaurant 7 -->
+            <div class="restaurant-card">
+                <img src="https://b.zmtcdn.com/data/dish_photos/0f5/a46e6cf755534b97e6f08c64729c70f5.jpeg?output-format=webp" alt="Restaurant 1" class="restaurant-img">
+                <div class="restaurant-info">
+                    <h3 class="restaurant-name">Burger Seigneur</h3>
+                    <p class="restaurant-cuisine">Burger, American, Cafe</p>
+                    <div class="restaurant-rating">
+                        <span class="rating-badge">4.2 ★</span>
+                        <span class="delivery-time">30-35 mins</span>
+                    </div>
+                </div>
+            </div>
+
+                        <!-- Restaurant 8 -->
+                        <div class="restaurant-card">
+                            <img src="https://www.squarecut.net/wp-content/uploads/2024/08/2ac15169850a766390adcba3a6d28eef.jpg" alt="Restaurant 1" class="restaurant-img">
+                            <div class="restaurant-info">
+                                <h3 class="restaurant-name">The Rameshwaram Cafe</h3>
+                                <p class="restaurant-cuisine">South Indian, Beverages</p>
+                                <div class="restaurant-rating">
+                                    <span class="rating-badge">4.2 ★</span>
+                                    <span class="delivery-time">30-35 mins</span>
+                                </div>
+                            </div>
+                        </div>
+
+                                    <!-- Restaurant 9 -->
+            <div class="restaurant-card">
+                <img src="https://b.zmtcdn.com/data/dish_photos/f23/7e853e7e0056f4c48f71b8d114d63f23.jpg" alt="Restaurant 1" class="restaurant-img">
+                <div class="restaurant-info">
+                    <h3 class="restaurant-name">Meghana Foods</h3>
+                    <p class="restaurant-cuisine">Biryani, Andhra, Seafood</p>
+                    <div class="restaurant-rating">
+                        <span class="rating-badge">4.2 ★</span>
+                        <span class="delivery-time">30-35 mins</span>
+                    </div>
+                </div>
+            </div>
+
+                        <!-- Restaurant 10 -->
+                        <div class="restaurant-card">
+                            <img src="https://iamafoodblog.b-cdn.net/wp-content/uploads/2019/02/full-english-7355w-2-1024x683.jpg" alt="Restaurant 1" class="restaurant-img">
+                            <div class="restaurant-info">
+                                <h3 class="restaurant-name">Roxie</h3>
+                                <p class="restaurant-cuisine">European, American, Italian</p>
+                                <div class="restaurant-rating">
+                                    <span class="rating-badge">4.2 ★</span>
+                                    <span class="delivery-time">30-35 mins</span>
+                                </div>
+                            </div>
+                        </div>
+
+                                    <!-- Restaurant 11 -->
+            <div class="restaurant-card">
+                <img src="https://media.istockphoto.com/id/483120255/photo/asian-oranage-chicken-with-green-onions.jpg?s=612x612&w=0&k=20&c=0T_g_J5OSnmCei1Slgr1128wzAhzceRvLjd94R3gkgs=" alt="Restaurant 1" class="restaurant-img">
+                <div class="restaurant-info">
+                    <h3 class="restaurant-name">BLR Brewing Co</h3>
+                    <p class="restaurant-cuisine">North Indian, Chinese</p>
+                    <div class="restaurant-rating">
+                        <span class="rating-badge">4.2 ★</span>
+                        <span class="delivery-time">30-35 mins</span>
+                    </div>
+                </div>
+            </div>
+
+                        <!-- Restaurant 12 -->
+                        <div class="restaurant-card">
+                            <img src="https://islifearecipe.net/wp-content/uploads/2023/08/Spaghetti-Bolognese.webp" alt="Restaurant 1" class="restaurant-img">
+                            <div class="restaurant-info">
+                                <h3 class="restaurant-name">House Of Commons</h3>
+                                <p class="restaurant-cuisine">Continental, Seafood, Italian</p>
+                                <div class="restaurant-rating">
+                                    <span class="rating-badge">4.2 ★</span>
+                                    <span class="delivery-time">30-35 mins</span>
+                                </div>
+                            </div>
+                        </div>
+
+                                    <!-- Restaurant 13 -->
+            <div class="restaurant-card">
+                <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2022/03/chicken-65-restaurant-style.jpg" alt="Restaurant 1" class="restaurant-img">
+                <div class="restaurant-info">
+                    <h3 class="restaurant-name">Bob's Bar</h3>
+                    <p class="restaurant-cuisine">Biryani, Desserts, Beverages</p>
+                    <div class="restaurant-rating">
+                        <span class="rating-badge">4.2 ★</span>
+                        <span class="delivery-time">30-35 mins</span>
+                    </div>
+                </div>
+            </div>
+
+                        <!-- Restaurant 14 -->
+                        <div class="restaurant-card">
+                            <img src="https://b.zmtcdn.com/data/pictures/5/18432995/40d155cf25922615c147311a06712e23.jpg?output-format=webp&fit=around|300:273&crop=300:273;*,*" alt="Restaurant 1" class="restaurant-img">
+                            <div class="restaurant-info">
+                                <h3 class="restaurant-name">Chai Point</h3>
+                                <p class="restaurant-cuisine">Rolls, Desserts, Cafe</p>
+                                <div class="restaurant-rating">
+                                    <span class="rating-badge">4.2 ★</span>
+                                    <span class="delivery-time">30-35 mins</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                                    <!-- Restaurant 15 -->
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8Y2hpbmVzZSUyMGZvb2R8ZW58MHx8MHx8fDA%3D" alt="Restaurant 1" class="restaurant-img">
+                <div class="restaurant-info">
+                    <h3 class="restaurant-name">WOW! China</h3>
+                    <p class="restaurant-cuisine">Chinese, Sichuan, Momos</p>
+                    <div class="restaurant-rating">
+                        <span class="rating-badge">4.2 ★</span>
+                        <span class="delivery-time">30-35 mins</span>
+                    </div>
+                </div>
+            </div>
+
+                        <!-- Restaurant 16 -->
+                        <div class="restaurant-card">
+                            <img src="https://b.zmtcdn.com/data/dish_photos/b19/1290dd4ecdbb4c0fa1bae5ea49803b19.jpg" alt="Restaurant 1" class="restaurant-img">
+                            <div class="restaurant-info">
+                                <h3 class="restaurant-name">Occasions</h3>
+                                <p class="restaurant-cuisine">Bakery, Desserts</p>
+                                <div class="restaurant-rating">
+                                    <span class="rating-badge">4.2 ★</span>
+                                    <span class="delivery-time">30-35 mins</span>
+                                </div>
+                            </div>
+                        </div>
+
+            <!-- Add more restaurant cards here following the same structure -->
+            
+        </div>
+    </main>
+</body>
+</html>

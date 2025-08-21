@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skygarden Bar & Kitchen</title>
+    <link rel="icon" href="https://pbs.twimg.com/profile_images/1676632284215271425/zXmKVN-f_400x400.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://cdn.vox-cdn.com/uploads/chorus_image/image/62582192/IMG_2025.280.jpg') center/cover;
+            height: 300px;
+            color: white;
+            padding: 20px 50px;
+        }
+
+        .restaurant-info {
+            margin-top: 150px;
+        }
+
+        .restaurant-name {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .restaurant-details {
+            display: flex;
+            gap: 20px;
+            font-size: 16px;
+        }
+
+        .rating {
+            background-color: #116c14;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .menu-category {
+            margin-bottom: 5px;
+        }
+
+        .category-title {
+            font-size: 30px;
+            margin-bottom: 5px;
+            color: #000000;
+            padding-bottom: 10px;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #ffffff;
+            border-radius: 8px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.401);
+            transition: box-shadow 0.3s ease;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .menu-item:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.61);
+        }
+
+        .item-image-container {
+            padding: 8px;
+        }
+
+        .item-image {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .item-details {
+            padding: 0 12px 12px 12px;
+        }
+
+        .item-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .item-name {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .item-price {
+            font-size: 15px;
+            color: #E23744;
+        }
+
+        .item-description {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            background-color: #ffffff;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background-color: #ffffff;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .quantity-btn {
+            background-color: #f0f0f0;
+            border: none;
+            color: #E23744;
+            width: 40px;
+            height: 25px;
+            border-radius: 10%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            padding-bottom: 2px;
+        }
+
+        .quantity-btn:hover {
+            background-color: #E23744;
+            color: white;
+        }
+
+        .quantity {
+            font-size: 16px;
+            font-weight: 500;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .veg-badge {
+            width: 15px;
+            height: 15px;
+            border: 1px solid green;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .veg-badge::after {
+            content: '';
+            display: block;
+            width: 7px;
+            height: 7px;
+            background-color: green;
+            border-radius: 50%;
+            margin: 3px;
+        }
+
+        .non-veg-badge {
+            width: 15px;
+            height: 15px;
+            border: 1px solid #E23744;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .non-veg-badge::after {
+            content: '';
+            display: block;
+            width: 7px;
+            height: 7px;
+            background-color: #E23744;
+            border-radius: 50%;
+            margin: 3px;
+        }
+
+        .place-order-container {
+            text-align: center;
+            margin-top: 80px;
+            margin-bottom: 50px;
+        }
+
+        #place-order-btn {
+            width: 100%;
+            background-color: #ef4f5f;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 18px;
+            font-weight: 800;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #place-order-btn:hover {
+            background-color: #f03749;
+        }
+
+        @media (max-width: 1200px) {
+            .menu-items {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .menu-items {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+
+            .item-image {
+                height: 180px;
+            }
+
+            .header {
+                height: 250px;
+                padding: 20px;
+            }
+
+            .restaurant-info {
+                margin-top: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="restaurant-info">
+            <h1 class="restaurant-name">Skygarden Bar & Kitchen</h1>
+            <div class="restaurant-details">
+                <span class="rating">4.2 ★</span>
+                <span class="cuisine">Asian, Bar Food</span>
+                <span class="timing">Open: 11 AM - 11 PM</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="menu-category">
+            <h2 class="category-title">Main Course</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-image-container">
+                        <img src="https://media.istockphoto.com/id/1406847558/photo/karaage.jpg?s=612x612&w=0&k=20&c=Er7Vf4sTvA1vLkib8OLPDdF8YdiEYJK-jhrXbKDA1kc=" alt="Karaage" class="item-image">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="non-veg-badge"></span>
+                            <h3 class="item-name">Karaage</h3>
+                            <div class="item-price">₹399</div>
+                        </div>
+                        <p class="item-description">Japanese crispy fried chicken with soy, garlic, and ginger.</p>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn">-</button>
+                            <span class="quantity">0</span>
+                            <button class="quantity-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-image-container">
+                        <img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTDRx4ao5m43vrvr6jFW0iZRPjZWDrvERfUh-8TK0nyWStKlF9ZFbzP67cK5SKUJ2WBwbB_cDG2_Yyya4hJxzeUv56t6Yn4S--Ro0XNRw" alt="Satay" class="item-image">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="non-veg-badge"></span>
+                            <h3 class="item-name">Satay</h3>
+                            <div class="item-price">₹449</div>
+                        </div>
+                        <p class="item-description">Grilled skewered meat with peanut sauce, popular in Southeast Asia.</p>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn">-</button>
+                            <span class="quantity">0</span>
+                            <button class="quantity-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-image-container">
+                        <img src="https://assets.epicurious.com/photos/628ba0d3fa016bab2139efa2/4:3/w_5617,h_4213,c_limit/Gyoza_RECIPE_051922_34332.jpg" alt="Gyoza" class="item-image">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="non-veg-badge"></span>
+                            <h3 class="item-name">Gyoza</h3>
+                            <div class="item-price">₹349</div>
+                        </div>
+                        <p class="item-description">Japanese dumplings filled with pork, cabbage, and garlic.</p>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn">-</button>
+                            <span class="quantity">0</span>
+                            <button class="quantity-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="menu-item">
+                    <div class="item-image-container">
+                        <img src="https://www.maangchi.com/wp-content/uploads/2010/07/kimchi-jeon.jpg" alt="Kimchi Pancake" class="item-image">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="veg-badge"></span>
+                            <h3 class="item-name">Kimchi Pancake</h3>
+                            <div class="item-price">₹349</div>
+                        </div>
+                        <p class="item-description">Spicy Korean pancake with fermented kimchi and scallions.</p>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn">-</button>
+                            <span class="quantity">0</span>
+                            <button class="quantity-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image-container">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTobaRwR94Xs0vndvxz7HA1_yRDvY2kGudwgw&s" alt="Bao Buns" class="item-image">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="non-veg-badge"></span>
+                            <h3 class="item-name">Bao Buns</h3>
+                            <div class="item-price">₹399</div>
+                        </div>
+                        <p class="item-description">Steamed fluffy buns filled with pork, chicken, or tofu.</p>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn">-</button>
+                            <span class="quantity">0</span>
+                            <button class="quantity-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image-container">
+                        <img src="https://www.finedininglovers.com/sites/default/files/recipe_content_images/takoyaki-recipe%C2%A9iStock.jpg" alt="Takoyaki" class="item-image">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="non-veg-badge"></span>
+                            <h3 class="item-name">Takoyaki</h3>
+                            <div class="item-price">₹399</div>
+                        </div>
+                        <p class="item-description">Japanese octopus balls with bonito flakes and mayonnaise drizzle.</p>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn">-</button>
+                            <span class="quantity">0</span>
+                            <button class="quantity-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image-container">
+                        <img src="https://static01.nyt.com/images/2023/12/15/multimedia/ND-Lumpia-lhfz/ND-Lumpia-lhfz-superJumbo.jpg" alt="Lumpia" class="item-image">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="non-veg-badge"></span>
+                            <h3 class="item-name">Lumpia</h3>
+                            <div class="item-price">₹299</div>
+                        </div>
+                        <p class="item-description">Filipino crispy spring rolls stuffed with pork and vegetables.</p>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn">-</button>
+                            <span class="quantity">0</span>
+                            <button class="quantity-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image-container">
+                        <img src="https://www.noracooks.com/wp-content/uploads/2024/05/edamame-salad-1-2.jpg" alt="Edamame" class="item-image">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="veg-badge"></span>
+                            <h3 class="item-name">Edamame</h3>
+                            <div class="item-price">₹199</div>
+                        </div>
+                        <p class="item-description">Steamed soybeans sprinkled with sea salt, a healthy snack.</p>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn">-</button>
+                            <span class="quantity">0</span>
+                            <button class="quantity-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image-container">
+                        <img src="https://thumbs.dreamstime.com/b/roti-canai-flatbread-malaysia-53410741.jpg" alt="Roti Canai" class="item-image">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="veg-badge"></span>
+                            <h3 class="item-name">Roti Canai</h3>
+                            <div class="item-price">₹299</div>
+                        </div>
+                        <p class="item-description">Malaysian crispy flatbread served with curry dipping sauce.</p>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn">-</button>
+                            <span class="quantity">0</span>
+                            <button class="quantity-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image-container">
+                        <img src="https://img.sndimg.com/food/image/upload/w_555,h_416,c_fit,fl_progressive,q_95/v1/img/recipes/74/84/4/wJzaUOYASw64dUqTpa9Z_yakitori%20SITE.jpg" alt="Yakitori" class="item-image">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="non-veg-badge"></span>
+                            <h3 class="item-name">Yakitori</h3>
+                            <div class="item-price">₹349</div>
+                        </div>
+                        <p class="item-description">Japanese grilled chicken skewers glazed with sweet soy.</p>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn">-</button>
+                            <span class="quantity">0</span>
+                            <button class="quantity-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image-container">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTr7plIhe3ZoiYCsSk_o2ka6EVi2JFGpyvpTA&s" alt="Som Tam" class="item-image">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="non-veg-badge"></span>
+                            <h3 class="item-name">Som Tam</h3>
+                            <div class="item-price">₹249</div>
+                        </div>
+                        <p class="item-description">Thai green papaya salad with peanuts and spicy dressing.</p>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn">-</button>
+                            <span class="quantity">0</span>
+                            <button class="quantity-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image-container">
+                        <img src="https://www.thespruceeats.com/thmb/CkzlxmRyeK8IUrMrHrbq73RX4g4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/basic-tempura-for-fish-and-seafood-1300531-hero-01-bbd91b4ee23940749fec5ab7693eadcc.jpg" alt="Tempura" class="item-image">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="veg-badge"></span>
+                            <h3 class="item-name">Tempura</h3>
+                            <div class="item-price">₹279</div>
+                        </div>
+                        <p class="item-description">Lightly battered deep-fried shrimp and vegetables, crispy perfection.</p>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn">-</button>
+                            <span class="quantity">0</span>
+                            <button class="quantity-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        </div>
+        <div class="place-order-container">
+            <a href="Payments.html" target="_blank"><button id="place-order-btn">Place Order</button></a>
+        </div>
+    </main>
+
+    <!-- <script>
+        document.querySelectorAll('.quantity-selector').forEach(selector => {
+            const minusBtn = selector.querySelector('.quantity-btn:first-child');
+            const plusBtn = selector.querySelector('.quantity-btn:last-child');
+            const quantitySpan = selector.querySelector('.quantity');
+            let quantity = 0;
+
+            minusBtn.addEventListener('click', () => {
+                if (quantity > 0) {
+                    quantity--;
+                    quantitySpan.textContent = quantity;
+                }
+            });
+
+            plusBtn.addEventListener('click', () => {
+                quantity++;
+                quantitySpan.textContent = quantity;
+            });
+        });
+        
+    </script> -->
+</body>
+</html>

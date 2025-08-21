@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order</title>
+    <link rel="icon" href="https://pbs.twimg.com/profile_images/1676632284215271425/zXmKVN-f_400x400.jpg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .tracking-container {
+            width: 100%;
+            max-width: 1200px; /* Adjusted for horizontal layout */
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            padding: 32px 24px;
+        }
+
+        .header {
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 50px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .timeline {
+            position: relative;
+            display: flex; /* Make timeline horizontal */
+            justify-content: space-between; /* Space out status points */
+            padding: 2px 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 21px; /* Half of icon height (42/2) */
+            left: 0;
+            width: 100%;
+            height: 3px;
+            z-index: 1;
+        }
+
+        .timeline-progress {
+            position: absolute;
+            top: 21px;
+            left: 100px;
+            width: 0%;
+            height: 3px;
+            background: #00c853;
+            transition: width 0.6s ease;
+            z-index: 2;
+        }
+
+        .status-point {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 3;
+        }
+
+        .status-icon {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .status-icon.active {
+            border-color: #00c853;
+            background: #00c853;
+        }
+
+        .status-icon.active svg {
+            fill: white;
+        }
+
+        .status-content {
+            margin-top: 12px;
+            text-align: center;
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        .status-content.active {
+            opacity: 1;
+        }
+
+        .status-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .status-subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .status-time {
+            font-size: 13px;
+            color: #00c853;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            fill: #999;
+        }
+
+        .estimated-time {
+            margin-top: 32px;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .estimated-time p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .estimated-time strong {
+            font-size: 20px;
+            color: #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+    <div class="tracking-container">
+        <div class="header">
+            <div class="title">Track Your Order</div>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-line"></div>
+            <div class="timeline-progress"></div>
+
+            <div class="status-point">
+                <div class="status-icon" id="icon1">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+                    </svg>
+                </div>
+                <div class="status-content" id="content1">
+                    <div class="status-title">Assigning Delivery Partner</div>
+                    <div class="status-subtitle">Looking for nearby delivery partners</div>
+                    <div class="status-time">Just now</div>
+                </div>
+            </div>
+
+            <div class="status-point">
+                <div class="status-icon" id="icon2">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/>
+                    </svg>
+                </div>
+                <div class="status-content" id="content2">
+                    <div class="status-title">Preparing Your Order</div>
+                    <div class="status-subtitle">Restaurant is preparing your food</div>
+                    <div class="status-time hidden">Just now</div>
+                </div>
+            </div>
+
+            <div class="status-point">
+                <div class="status-icon" id="icon3">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M19 7c0-1.1-.9-2-2-2h-3v2h3v2.65L13.52 14H10V9H6c-2.21 0-4 1.79-4 4v3h2c0 1.66 1.34 3 3 3s3-1.34 3-3h4.48L19 10.35V7z"/>
+                    </svg>
+                </div>
+                <div class="status-content" id="content3">
+                    <div class="status-title">On the Way</div>
+                    <div class="status-subtitle">Your order is on its way to you</div>
+                    <div class="status-time hidden">Just now</div>
+                </div>
+            </div>
+
+            <div class="status-point">
+                <div class="status-icon" id="icon4">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M12 2L2 12h3v8h14v-8h3L12 2zm0 13h-2v-2h2v2z"/>
+                    </svg>
+                </div>
+                <div class="status-content" id="content4">
+                    <div class="status-title">Order Arrived</div>
+                    <div class="status-subtitle">Enjoy your meal!</div>
+                    <div class="status-time hidden">Just now</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="estimated-time">
+            <p>Estimated Delivery Time</p>
+            <strong>25-30 minutes</strong>
+        </div>
+    </div>
+
+    <script>
+        const progressLine = document.querySelector('.timeline-progress');
+        const icons = document.querySelectorAll('.status-icon');
+        const contents = document.querySelectorAll('.status-content');
+        
+        function updateProgress(step) {
+            const progressPercentages = [0, 32, 60, 88];
+            progressLine.style.width = progressPercentages[step] + '%';
+            
+            icons.forEach((icon, index) => {
+                if (index <= step) {
+                    icon.classList.add('active');
+                    contents[index].classList.add('active');
+                } else {
+                    icon.classList.remove('active');
+                    contents[index].classList.remove('active');
+                }
+            });
+        }
+
+        // Animation sequence
+        updateProgress(0);
+        
+        setTimeout(() => {
+            updateProgress(1);
+            
+            setTimeout(() => {
+                updateProgress(2);
+                
+                setTimeout(() => {
+                    updateProgress(3);
+                }, 3000);
+            }, 4000);
+        }, 5000);
+    </script>
+</body>
+</html>
